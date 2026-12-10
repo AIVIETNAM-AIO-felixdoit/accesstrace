@@ -41,7 +41,7 @@ WCAG_TAG_RE = re.compile(r"^wcag(\d)(\d)(\d+)$")
 AXE_EVAL_JS = """async (tags) => {
   const res = await axe.run(document, {
     runOnly: { type: "tag", values: tags },
-    resultTypes: ["violations"],
+    resultTypes: ["violations", "passes"],
   });
   return {
     axeVersion: axe.version,
@@ -60,6 +60,10 @@ AXE_EVAL_JS = """async (tags) => {
           component: el?.closest("[data-component]")?.dataset.component ?? null,
         };
       }),
+    })),
+    passes: res.passes.map((p) => ({
+      id: p.id,
+      tags: p.tags,
     })),
   };
 }"""
@@ -146,7 +150,7 @@ def _scan_commit(browser: Browser, sha: str, axe_js: str) -> tuple[dict[str, Any
         thread.start()
         try:
             port = server.server_address[1]
-            pages: dict[str, list[dict[str, Any]]] = {}
+            pages: dict[str, dict[str, Any]] = {}
             axe_version = ""
             for page_name in PAGES:
                 page = browser.new_page(viewport={"width": 1280, "height": 800})
@@ -158,7 +162,13 @@ def _scan_commit(browser: Browser, sha: str, axe_js: str) -> tuple[dict[str, Any
                     page.close()
                 if not axe_version:
                     axe_version = result["axeVersion"]
-                pages[page_name] = _format_violations(result["violations"])
+                violations = _format_violations(result["violations"])
+                violated_criteria = {sc for v in violations for sc in v["criteria"]}
+                passed_raw = {sc for p in result["passes"] for sc in _tags_to_criteria(p["tags"])}
+                pages[page_name] = {
+                    "violations": violations,
+                    "passed_criteria": sorted(passed_raw - violated_criteria),
+                }
         finally:
             server.shutdown()
             server.server_close()
@@ -220,8 +230,8 @@ def main(argv: list[str] | None = None) -> int:
                     encoding="utf-8",
                     newline="\n",
                 )
-                total_nodes = sum(len(v["nodes"]) for page_vs in payload["pages"].values() for v in page_vs)
-                rules = sorted({v["rule"] for page_vs in payload["pages"].values() for v in page_vs})
+                total_nodes = sum(len(v["nodes"]) for page_data in payload["pages"].values() for v in page_data["violations"])
+                rules = sorted({v["rule"] for page_data in payload["pages"].values() for v in page_data["violations"]})
                 rules_str = ", ".join(rules) if rules else "none"
                 print(f"c{n} {sha[:7]} {subject}: {total_nodes} nodes, rules: {rules_str}")
         finally:

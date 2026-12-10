@@ -2,126 +2,219 @@
   "axe_version": "4.14.1",
   "commit": "c1c5db0a293b0d4dc7d31e35bdffe053f40363af",
   "pages": {
-    "account.html": [
-      {
-        "criteria": [
-          "4.1.2"
-        ],
-        "help": "Form elements must have labels",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
-        "impact": "critical",
-        "nodes": [
-          {
-            "component": "SearchBox",
-            "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
-            "target": [
-              "#q"
-            ]
-          }
-        ],
-        "rule": "label"
-      }
-    ],
-    "cart.html": [
-      {
-        "criteria": [
-          "4.1.2"
-        ],
-        "help": "Form elements must have labels",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
-        "impact": "critical",
-        "nodes": [
-          {
-            "component": "SearchBox",
-            "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
-            "target": [
-              "#q"
-            ]
-          }
-        ],
-        "rule": "label"
-      }
-    ],
-    "checkout.html": [
-      {
-        "criteria": [
-          "4.1.2"
-        ],
-        "help": "Form elements must have labels",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
-        "impact": "critical",
-        "nodes": [
-          {
-            "component": "SearchBox",
-            "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
-            "target": [
-              "#q"
-            ]
-          }
-        ],
-        "rule": "label"
-      }
-    ],
-    "index.html": [
-      {
-        "criteria": [
-          "4.1.2"
-        ],
-        "help": "Form elements must have labels",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
-        "impact": "critical",
-        "nodes": [
-          {
-            "component": "SearchBox",
-            "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
-            "target": [
-              "#q"
-            ]
-          }
-        ],
-        "rule": "label"
-      }
-    ],
-    "product.html": [
-      {
-        "criteria": [
-          "4.1.2"
-        ],
-        "help": "Form elements must have labels",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
-        "impact": "critical",
-        "nodes": [
-          {
-            "component": "SearchBox",
-            "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
-            "target": [
-              "#q"
-            ]
-          }
-        ],
-        "rule": "label"
-      }
-    ],
-    "products.html": [
-      {
-        "criteria": [
-          "4.1.2"
-        ],
-        "help": "Form elements must have labels",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
-        "impact": "critical",
-        "nodes": [
-          {
-            "component": "SearchBox",
-            "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
-            "target": [
-              "#q"
-            ]
-          }
-        ],
-        "rule": "label"
-      }
-    ]
+    "account.html": {
+      "passed_criteria": [
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.3",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "4.1.2"
+          ],
+          "help": "Form elements must have labels",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+          "impact": "critical",
+          "nodes": [
+            {
+              "component": "SearchBox",
+              "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
+              "target": [
+                "#q"
+              ]
+            }
+          ],
+          "rule": "label"
+        }
+      ]
+    },
+    "cart.html": {
+      "passed_criteria": [
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.3",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "4.1.2"
+          ],
+          "help": "Form elements must have labels",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+          "impact": "critical",
+          "nodes": [
+            {
+              "component": "SearchBox",
+              "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
+              "target": [
+                "#q"
+              ]
+            }
+          ],
+          "rule": "label"
+        }
+      ]
+    },
+    "checkout.html": {
+      "passed_criteria": [
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.3",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "4.1.2"
+          ],
+          "help": "Form elements must have labels",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+          "impact": "critical",
+          "nodes": [
+            {
+              "component": "SearchBox",
+              "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
+              "target": [
+                "#q"
+              ]
+            }
+          ],
+          "rule": "label"
+        }
+      ]
+    },
+    "index.html": {
+      "passed_criteria": [
+        "1.1.1",
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.3",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "4.1.2"
+          ],
+          "help": "Form elements must have labels",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+          "impact": "critical",
+          "nodes": [
+            {
+              "component": "SearchBox",
+              "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
+              "target": [
+                "#q"
+              ]
+            }
+          ],
+          "rule": "label"
+        }
+      ]
+    },
+    "product.html": {
+      "passed_criteria": [
+        "1.1.1",
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.3",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "4.1.2"
+          ],
+          "help": "Form elements must have labels",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+          "impact": "critical",
+          "nodes": [
+            {
+              "component": "SearchBox",
+              "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
+              "target": [
+                "#q"
+              ]
+            }
+          ],
+          "rule": "label"
+        }
+      ]
+    },
+    "products.html": {
+      "passed_criteria": [
+        "1.1.1",
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.3",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "4.1.2"
+          ],
+          "help": "Form elements must have labels",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+          "impact": "critical",
+          "nodes": [
+            {
+              "component": "SearchBox",
+              "html": "<input id=\"q\" name=\"q\" type=\"search\" autocomplete=\"off\">",
+              "target": [
+                "#q"
+              ]
+            }
+          ],
+          "rule": "label"
+        }
+      ]
+    }
   },
   "run_only": [
     "wcag2a",

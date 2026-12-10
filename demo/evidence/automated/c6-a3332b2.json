@@ -2,224 +2,319 @@
   "axe_version": "4.14.1",
   "commit": "a3332b204008f34828571a268404acb720b74b8b",
   "pages": {
-    "account.html": [
-      {
-        "criteria": [
-          "1.4.3"
-        ],
-        "help": "Elements must meet minimum color contrast ratio thresholds",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-        "impact": "serious",
-        "nodes": [
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Sign in</button>",
-            "target": [
-              "#signin > button"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
-            "target": [
-              "form[data-component=\"SearchBox\"] > button"
-            ]
-          }
-        ],
-        "rule": "color-contrast"
-      }
-    ],
-    "cart.html": [
-      {
-        "criteria": [
-          "1.4.3"
-        ],
-        "help": "Elements must meet minimum color contrast ratio thresholds",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-        "impact": "serious",
-        "nodes": [
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn btn--ghost\" type=\"button\" id=\"ship\">Shipping options</button>",
-            "target": [
-              "#ship"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
-            "target": [
-              "button[type=\"submit\"]"
-            ]
-          }
-        ],
-        "rule": "color-contrast"
-      }
-    ],
-    "checkout.html": [
-      {
-        "criteria": [
-          "1.4.3"
-        ],
-        "help": "Elements must meet minimum color contrast ratio thresholds",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-        "impact": "serious",
-        "nodes": [
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Place order</button>",
-            "target": [
-              "#checkout > button[type=\"submit\"]"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn btn--ghost\" type=\"button\" id=\"review\">Review order</button>",
-            "target": [
-              "#review"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
-            "target": [
-              "form[data-component=\"SearchBox\"] > button[type=\"submit\"]"
-            ]
-          }
-        ],
-        "rule": "color-contrast"
-      }
-    ],
-    "index.html": [
-      {
-        "criteria": [
-          "1.4.3"
-        ],
-        "help": "Elements must meet minimum color contrast ratio thresholds",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-        "impact": "serious",
-        "nodes": [
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn btn--ghost\" type=\"button\" id=\"carousel-next\">Next slide</button>",
-            "target": [
-              "#carousel-next"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn btn--ghost\" type=\"button\" id=\"carousel-toggle\">Pause</button>",
-            "target": [
-              "#carousel-toggle"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Cairn 45L Backpack\">Add to cart</button>",
-            "target": [
-              "article:nth-child(2) > button[type=\"button\"]"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Ember Camp Stove\">Add to cart</button>",
-            "target": [
-              "button[aria-label=\"Add to cart: Ember Camp Stove\"]"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Ridgeline 2P Tent\">Add to cart</button>",
-            "target": [
-              "button[aria-label=\"Add to cart: Ridgeline 2P Tent\"]"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
-            "target": [
-              "button[type=\"submit\"]"
-            ]
-          }
-        ],
-        "rule": "color-contrast"
-      }
-    ],
-    "product.html": [
-      {
-        "criteria": [
-          "1.4.3"
-        ],
-        "help": "Elements must meet minimum color contrast ratio thresholds",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-        "impact": "serious",
-        "nodes": [
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" id=\"add\">Add to cart</button>",
-            "target": [
-              "#add"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
-            "target": [
-              "button[type=\"submit\"]"
-            ]
-          }
-        ],
-        "rule": "color-contrast"
-      }
-    ],
-    "products.html": [
-      {
-        "criteria": [
-          "1.4.3"
-        ],
-        "help": "Elements must meet minimum color contrast ratio thresholds",
-        "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-        "impact": "serious",
-        "nodes": [
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Cairn 45L Backpack\">Add to cart</button>",
-            "target": [
-              "article:nth-child(2) > button[type=\"button\"]"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Ember Camp Stove\">Add to cart</button>",
-            "target": [
-              "button[aria-label=\"Add to cart: Ember Camp Stove\"]"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Lumen Headlamp\">Add to cart</button>",
-            "target": [
-              "button[aria-label=\"Add to cart: Lumen Headlamp\"]"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Ridgeline 2P Tent\">Add to cart</button>",
-            "target": [
-              "button[aria-label=\"Add to cart: Ridgeline 2P Tent\"]"
-            ]
-          },
-          {
-            "component": "Button",
-            "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
-            "target": [
-              "button[type=\"submit\"]"
-            ]
-          }
-        ],
-        "rule": "color-contrast"
-      }
-    ]
+    "account.html": {
+      "passed_criteria": [
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2",
+        "4.1.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "1.4.3"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "impact": "serious",
+          "nodes": [
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Sign in</button>",
+              "target": [
+                "#signin > button"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
+              "target": [
+                "form[data-component=\"SearchBox\"] > button"
+              ]
+            }
+          ],
+          "rule": "color-contrast"
+        }
+      ]
+    },
+    "cart.html": {
+      "passed_criteria": [
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2",
+        "4.1.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "1.4.3"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "impact": "serious",
+          "nodes": [
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn btn--ghost\" type=\"button\" id=\"ship\">Shipping options</button>",
+              "target": [
+                "#ship"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
+              "target": [
+                "button[type=\"submit\"]"
+              ]
+            }
+          ],
+          "rule": "color-contrast"
+        }
+      ]
+    },
+    "checkout.html": {
+      "passed_criteria": [
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2",
+        "4.1.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "1.4.3"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "impact": "serious",
+          "nodes": [
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Place order</button>",
+              "target": [
+                "#checkout > button[type=\"submit\"]"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn btn--ghost\" type=\"button\" id=\"review\">Review order</button>",
+              "target": [
+                "#review"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
+              "target": [
+                "form[data-component=\"SearchBox\"] > button[type=\"submit\"]"
+              ]
+            }
+          ],
+          "rule": "color-contrast"
+        }
+      ]
+    },
+    "index.html": {
+      "passed_criteria": [
+        "1.1.1",
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.3",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2",
+        "4.1.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "1.4.3"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "impact": "serious",
+          "nodes": [
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn btn--ghost\" type=\"button\" id=\"carousel-next\">Next slide</button>",
+              "target": [
+                "#carousel-next"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn btn--ghost\" type=\"button\" id=\"carousel-toggle\">Pause</button>",
+              "target": [
+                "#carousel-toggle"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Cairn 45L Backpack\">Add to cart</button>",
+              "target": [
+                "article:nth-child(2) > button[type=\"button\"]"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Ember Camp Stove\">Add to cart</button>",
+              "target": [
+                "button[aria-label=\"Add to cart: Ember Camp Stove\"]"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Ridgeline 2P Tent\">Add to cart</button>",
+              "target": [
+                "button[aria-label=\"Add to cart: Ridgeline 2P Tent\"]"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
+              "target": [
+                "button[type=\"submit\"]"
+              ]
+            }
+          ],
+          "rule": "color-contrast"
+        }
+      ]
+    },
+    "product.html": {
+      "passed_criteria": [
+        "1.1.1",
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2",
+        "4.1.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "1.4.3"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "impact": "serious",
+          "nodes": [
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" id=\"add\">Add to cart</button>",
+              "target": [
+                "#add"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
+              "target": [
+                "button[type=\"submit\"]"
+              ]
+            }
+          ],
+          "rule": "color-contrast"
+        }
+      ]
+    },
+    "products.html": {
+      "passed_criteria": [
+        "1.1.1",
+        "1.3.1",
+        "1.3.5",
+        "1.4.1",
+        "1.4.4",
+        "2.4.1",
+        "2.4.2",
+        "2.4.4",
+        "2.5.3",
+        "2.5.8",
+        "3.1.1",
+        "3.3.2",
+        "4.1.2"
+      ],
+      "violations": [
+        {
+          "criteria": [
+            "1.4.3"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "impact": "serious",
+          "nodes": [
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Cairn 45L Backpack\">Add to cart</button>",
+              "target": [
+                "article:nth-child(2) > button[type=\"button\"]"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Ember Camp Stove\">Add to cart</button>",
+              "target": [
+                "button[aria-label=\"Add to cart: Ember Camp Stove\"]"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Lumen Headlamp\">Add to cart</button>",
+              "target": [
+                "button[aria-label=\"Add to cart: Lumen Headlamp\"]"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"button\" aria-label=\"Add to cart: Ridgeline 2P Tent\">Add to cart</button>",
+              "target": [
+                "button[aria-label=\"Add to cart: Ridgeline 2P Tent\"]"
+              ]
+            },
+            {
+              "component": "Button",
+              "html": "<button data-component=\"Button\" class=\"btn\" type=\"submit\">Search</button>",
+              "target": [
+                "button[type=\"submit\"]"
+              ]
+            }
+          ],
+          "rule": "color-contrast"
+        }
+      ]
+    }
   },
   "run_only": [
     "wcag2a",
