@@ -18,20 +18,9 @@ from accesstrace.config import Config
 from accesstrace.ingest_repo import ingest
 from accesstrace.status import Claim, Status, compute
 from demo import fixture_graph as fx
+from demo.sample_evidence import sample_records as fixture_records
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMIT_REF = {4: "v1.2", 6: "HEAD~1"}
-
-
-def fixture_records() -> list[dict]:
-    recs = []
-    for eid, seq, method, tester, pages, examined, sup, ref, notes in fx.EVIDENCE:
-        recs.append({"id": eid, "method": method, "tester": tester, "commit": COMMIT_REF[seq], "pages": pages,
-                     "components": examined, "supports": sup, "refutes": ref, "notes": notes, "sample": True})
-    na, note = fx.NOT_APPLICABLE
-    recs.append({"id": "NA-1", "method": "review", "tester": "Lan Pham (demo)", "commit": "v1.2", "pages": fx.ALL_PAGES,
-                 "criteria": na, "result": "not-applicable", "notes": note, "sample": True})
-    return recs
 
 
 @pytest.fixture(scope="module")

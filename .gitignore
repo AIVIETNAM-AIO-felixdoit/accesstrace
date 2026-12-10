@@ -5,3 +5,6 @@ HACKATHON.md
 .env
 .env.*
 .demo-work/
+.pytest_cache/
+*.egg-info/
+store/*.building.rl

@@ -74,7 +74,12 @@ def find_commit(conn: relate.Connection, ref) -> dict:
 def _check(kind: str, given: list[str], known: list[str]) -> None:
     unknown = [g for g in given if g not in known]
     if unknown:
-        raise EvidenceError(f"unknown {kind}: {', '.join(unknown)}. Known {kind}s: {', '.join(sorted(known))}")
+        plural = {"criterion": "criteria"}.get(kind, kind + "s")
+        if kind == "criterion":
+            known = sorted(known, key=lambda sc: tuple(int(p) for p in sc.split(".")))
+        else:
+            known = sorted(known)
+        raise EvidenceError(f"unknown {kind}: {', '.join(unknown)}. Known {plural}: {', '.join(known)}")
 
 
 def normalise(rec: dict) -> dict:
@@ -149,18 +154,28 @@ def add_evidence(conn: relate.Connection, rec: dict) -> dict:
     return {"id": eid, "seq": commit["seq"], "short": commit["short"]}
 
 
-def load_evidence_dir(conn: relate.Connection, folder: str | Path) -> list[str]:
-    """Load every *.json record in a folder (a file may hold one record or a list), sorted by name."""
+def load_evidence_dir(conn: relate.Connection, folder: str | Path, *, skip_unknown: bool = False,
+                      skipped: list[str] | None = None) -> list[str]:
+    """Load every *.json record in a folder (a file may hold one record or a list), sorted by name.
+
+    With skip_unknown, JSON that is not an evidence record (for example raw
+    axe-core output waiting for its loader) is listed in `skipped` instead
+    of failing.
+    """
     folder = Path(folder)
     if not folder.is_dir():
         return []
     ids = []
-    for f in sorted(folder.glob("*.json")):
+    for f in sorted(folder.rglob("*.json")):
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
         except json.JSONDecodeError as e:
             raise EvidenceError(f"{f}: not valid JSON ({e})") from e
         for rec in data if isinstance(data, list) else [data]:
+            if skip_unknown and not (isinstance(rec, dict) and "id" in rec and "pages" in rec):
+                if skipped is not None and str(f) not in skipped:
+                    skipped.append(str(f))
+                continue
             try:
                 ids.append(add_evidence(conn, rec)["id"])
             except EvidenceError as e:
