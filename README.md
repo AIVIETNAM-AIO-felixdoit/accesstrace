@@ -10,7 +10,7 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-- **Live demo**: graph view in the browser on Relate WebAssembly, nothing to install (coming)
+- **[Live demo](https://aivietnam-aio-felixdoit.github.io/accesstrace/web/)**: graph view in the browser on Relate WebAssembly, nothing to install. Currently runs on the sample graph; the real store replaces it as parts land.
 - **2-minute video**: the full loop from commit to stale evidence to re-verification (coming)
 - Built during the **Relate by Neo4j Hackathon** (Devpost, November to December 2026). New project, started during the contest.
 
