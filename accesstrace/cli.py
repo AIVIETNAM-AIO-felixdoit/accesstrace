@@ -132,20 +132,24 @@ def _working_tree_changes(repo: str) -> dict[str, list[str]]:
     return parse_diff(res.stdout)
 
 
+def _working_tree_impact(store: str, repo_arg: str | None):
+    conn = open_store(store)
+    try:
+        repo = repo_arg or meta(conn).get("repo")
+    finally:
+        conn.close()
+    if not repo or not Path(repo).is_dir():
+        raise CliError("cannot find the scanned repository; pass --repo PATH")
+    changes = _working_tree_changes(repo)
+    return repo, (impact_of_paths(store, changes) if changes else None)
+
+
 def cmd_impact(args, cfg) -> int:
     if args.working_tree:
-        conn = open_store(args.store)
-        try:
-            repo = args.repo or meta(conn).get("repo")
-        finally:
-            conn.close()
-        if not repo or not Path(repo).is_dir():
-            raise CliError("cannot find the scanned repository; pass --repo PATH")
-        changes = _working_tree_changes(repo)
-        if not changes:
+        repo, imp = _working_tree_impact(args.store, args.repo)
+        if imp is None:
             print(f"No uncommitted changes in {repo}.")
             return 0
-        imp = impact_of_paths(args.store, changes)
     else:
         conn = open_store(args.store)
         try:
@@ -166,12 +170,16 @@ def cmd_impact(args, cfg) -> int:
 
 
 def cmd_pr_comment(args, cfg) -> int:
-    conn = open_store(args.store)
-    try:
-        base, head = _range(conn, args.range)
-        text = to_markdown(impact(conn, base, head))
-    finally:
-        conn.close()
+    if args.working_tree:
+        _, imp = _working_tree_impact(args.store, args.repo)
+        text = to_markdown(imp) if imp is not None else "No changes to the scanned repository.\n"
+    else:
+        conn = open_store(args.store)
+        try:
+            base, head = _range(conn, args.range)
+            text = to_markdown(impact(conn, base, head))
+        finally:
+            conn.close()
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
         print(f"Wrote {args.out}")
@@ -364,6 +372,8 @@ def parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("pr-comment", help="Markdown for a pull request comment")
     p.add_argument("range", nargs="?", help="A..B (default HEAD~1..HEAD)")
+    p.add_argument("--working-tree", action="store_true", help="uncommitted changes in the scanned repository")
+    p.add_argument("--repo", help="the scanned repository (default: as recorded in the store)")
     p.add_argument("--out", help="write to a file instead of stdout")
     p.set_defaults(func=cmd_pr_comment)
 

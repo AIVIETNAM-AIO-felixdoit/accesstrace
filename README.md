@@ -90,6 +90,54 @@ Each criterion then gets a VPAT status (Supports, Partially Supports, Does Not S
 | WebAssembly build | The browser graph view and live demo |
 | MCP | Coding agents query the graph before changing code |
 
+## MCP server
+
+Install the MCP extra:
+
+```bash
+pip install -e ".[mcp]"
+```
+
+Register the server in Claude Code:
+
+```bash
+claude mcp add accesstrace -- python -m accesstrace.mcp_server --store store/acr.rl
+```
+
+Or add it to `.cursor/mcp.json` in Cursor:
+
+```json
+{
+  "mcpServers": {
+    "accesstrace": {
+      "command": "python",
+      "args": ["-m", "accesstrace.mcp_server", "--store", "store/acr.rl"]
+    }
+  }
+}
+```
+
+| Tool | What it does |
+| --- | --- |
+| `impact_of_change` | Compute invalidated evidence and criteria for a commit `ref` or changed `paths` |
+| `criterion_status` | Return VPAT status, page states, evidence, and claim for a WCAG criterion at `at` |
+| `pages_to_retest` | List pages and criteria to retest if `component` changes (filter with `kinds`) |
+| `read_cypher` | Run a read-only Cypher query against the store (up to 200 rows) |
+
+Example: ask *"What must be retested if I change Modal?"* The agent calls `pages_to_retest("Modal", ["interaction"])` and gets manual retests on `cart` (`1.4.13, 2.1.1, 2.1.2, 2.1.4, 2.4.3, 2.4.7, 2.4.11, 2.5.2`) and `checkout` (`1.4.13, 2.1.1, 2.1.2, 2.1.4, 2.4.3, 2.4.7, 2.4.11, 2.5.2, 3.2.1, 3.2.2, 3.3.4`).
+
+If you have the Relate CLI installed, you can also use Relate's built-in MCP server:
+
+```bash
+relate serve --mcp stdio --database store/acr.rl --read-only
+```
+
+Note: only one process can open a `.rl` file at a time. Close the MCP server before running `accesstrace build` or `accesstrace record`.
+
+## Pull request comments
+
+[`.github/workflows/accesstrace.yml`](.github/workflows/accesstrace.yml) runs on pull requests touching `demo/app-base/**`. It builds `.demo-work` with `accesstrace demo --no-web`, applies the PR diff to `.demo-work`, runs `accesstrace pr-comment --working-tree --repo .demo-work`, and posts the Markdown impact summary as a PR comment.
+
 ## Scope: what is real and what is sample data
 
 | Part | Real or sample |

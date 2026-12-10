@@ -16,6 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+mcp = ["mcp>=1.2,<2"]
 
 [project.scripts]
 accesstrace = "accesstrace.cli:main"
