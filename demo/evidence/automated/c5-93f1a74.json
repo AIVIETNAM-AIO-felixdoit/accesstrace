@@ -1,0 +1,21 @@
+{
+  "axe_version": "4.14.1",
+  "commit": "93f1a74cd75dcc4d6e474f8cf7efe2e86c19be36",
+  "pages": {
+    "account.html": [],
+    "cart.html": [],
+    "checkout.html": [],
+    "index.html": [],
+    "product.html": [],
+    "products.html": []
+  },
+  "run_only": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "subject": "Update README",
+  "tags_at_commit": []
+}
