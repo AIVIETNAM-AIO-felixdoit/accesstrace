@@ -34,6 +34,7 @@ class Config:
     pages: list[str] = field(default_factory=lambda: ["*.html"])
     aliases: dict[str, str] = field(default_factory=dict)
     shared_styles: str = "GlobalStyles"
+    every_page: list[str] = field(default_factory=list)  # layout components rendered around every page
     ignore: list[str] = field(default_factory=lambda: ["node_modules", "dist", "build", ".git", ".next", "coverage"])
     max_commits: int = 500
     # [claim]
@@ -71,7 +72,7 @@ def _from_file(p: Path) -> Config:
         raise ConfigError(f"{p}: {e}") from e
     cfg = Config(source=p)
     repo = data.get("repo", {})
-    for key in ("components", "pages", "ignore"):
+    for key in ("components", "pages", "ignore", "every_page"):
         if key in repo:
             v = repo[key]
             if isinstance(v, str):

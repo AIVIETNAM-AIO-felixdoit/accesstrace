@@ -1,0 +1,21 @@
+# AccessTrace settings for the RealWorld React/Redux example
+# (https://github.com/gothinkster/react-redux-realworld-example-app, MIT),
+# checked at commit ee72eba4056392c95a27bc48d385d3f54ba38a18.
+#
+#   git clone https://github.com/gothinkster/react-redux-realworld-example-app ../realworld
+#   accesstrace --config examples/realworld/accesstrace.toml --store examples/realworld/realworld.rl build --repo ../realworld --no-evidence
+#   accesstrace --store examples/realworld/realworld.rl impact 16e498f
+#
+# Pages are the route components declared in src/components/App.js.
+
+[repo]
+components = ["src/components"]
+pages = ["src/components/Home/index.js", "src/components/Login.js", "src/components/Register.js",
+         "src/components/Editor.js", "src/components/Article/index.js", "src/components/Settings.js",
+         "src/components/Profile.js", "src/components/ProfileFavorites.js"]
+# App.js renders Header around every route.
+every_page = ["Header"]
+
+[claim]
+id = "realworld-wcag22aa"
+title = "RealWorld React/Redux example conforms to WCAG 2.2 Level AA"
