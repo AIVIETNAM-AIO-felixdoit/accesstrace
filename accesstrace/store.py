@@ -49,7 +49,8 @@ def load_evidence(conn: relate.Connection, cfg: Config, *, sample_fallback: bool
         ingest_evidence = None
     if ingest_evidence is not None and hasattr(ingest_evidence, "load_all"):
         ids = ingest_evidence.load_all(conn, cfg)
-        return {"source": "accesstrace.ingest_evidence", "ids": ids, "skipped": [], "bookmark": None}
+        if ids or not sample_fallback:
+            return {"source": "accesstrace.ingest_evidence", "ids": ids, "skipped": [], "bookmark": None}
 
     skipped: list[str] = []
     conn.autocommit = False

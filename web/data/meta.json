@@ -1,11 +1,11 @@
 {
- "nodes": 150,
- "relationships": 446,
+ "nodes": 198,
+ "relationships": 987,
  "commits": [
   {
    "seq": 1,
-   "short": "e1331b8",
-   "sha": "e1331b866b8214847bbf6fbc84339f00dda1293e",
+   "short": "fac01d8",
+   "sha": "fac01d8ca1b29f9fe77fcd3a9889ddb9454f089f",
    "message": "Initial storefront",
    "tag": null,
    "touched": 35,
@@ -13,8 +13,8 @@
   },
   {
    "seq": 2,
-   "short": "e64629d",
-   "sha": "e64629d84854f7f00f92d568086eb2c9d8f5e86e",
+   "short": "c1c5db0",
+   "sha": "c1c5db0a293b0d4dc7d31e35bdffe053f40363af",
    "message": "Add product reviews",
    "tag": null,
    "touched": 3,
@@ -44,8 +44,8 @@
   },
   {
    "seq": 3,
-   "short": "8c26ce1",
-   "sha": "8c26ce110bd895cdf02abd35dcd305014cddf14d",
+   "short": "5d8ddd6",
+   "sha": "5d8ddd62ea7f28e1517278b40e239f29e5188026",
    "message": "Accessibility fixes from audit",
    "tag": null,
    "touched": 3,
@@ -75,8 +75,8 @@
   },
   {
    "seq": 4,
-   "short": "996f2d5",
-   "sha": "996f2d525a614e3dbc765193692361c5d054d359",
+   "short": "96f6c73",
+   "sha": "96f6c73a4eb565734ac93ee369285ad4f934f81d",
    "message": "Release 1.2",
    "tag": "v1.2",
    "touched": 1,
@@ -91,8 +91,8 @@
   },
   {
    "seq": 5,
-   "short": "ec57a6b",
-   "sha": "ec57a6b62c8ed65764897d60a2e642dbd9f27317",
+   "short": "93f1a74",
+   "sha": "93f1a74cd75dcc4d6e474f8cf7efe2e86c19be36",
    "message": "Update README",
    "tag": null,
    "touched": 1,
@@ -107,8 +107,8 @@
   },
   {
    "seq": 6,
-   "short": "3bfdaa2",
-   "sha": "3bfdaa287290b8b9e6fc9b439309f26dbd84e5de",
+   "short": "a3332b2",
+   "sha": "a3332b204008f34828571a268404acb720b74b8b",
    "message": "Rebrand: new primary colour",
    "tag": null,
    "touched": 1,
@@ -123,8 +123,8 @@
   },
   {
    "seq": 7,
-   "short": "c30bcd1",
-   "sha": "c30bcd14bd926ea2d00a49891ec802a78dba41ea",
+   "short": "03edc27",
+   "sha": "03edc273eae9c4f09581c79ff295e036e0ede32f",
    "message": "Close modal on outside click",
    "tag": null,
    "touched": 1,
@@ -138,5 +138,5 @@
    ]
   }
  ],
- "sampleEvidence": 24
+ "sampleEvidence": 12
 }
