@@ -1,0 +1,129 @@
+{
+ "nodes": 143,
+ "relationships": 436,
+ "commits": [
+  {
+   "seq": 1,
+   "short": "c1",
+   "sha": "fixture000000000000000000000000000000001",
+   "message": "Initial storefront",
+   "tag": null,
+   "touched": 31,
+   "files": []
+  },
+  {
+   "seq": 2,
+   "short": "c2",
+   "sha": "fixture000000000000000000000000000000002",
+   "message": "Add product reviews",
+   "tag": null,
+   "touched": 2,
+   "files": [
+    {
+     "kinds": [
+      "structure",
+      "content"
+     ],
+     "path": "src/components/ProductCard.js"
+    },
+    {
+     "kinds": [
+      "semantics",
+      "structure",
+      "content"
+     ],
+     "path": "src/components/Rating.js"
+    }
+   ]
+  },
+  {
+   "seq": 3,
+   "short": "c3",
+   "sha": "fixture000000000000000000000000000000003",
+   "message": "Accessibility fixes from audit",
+   "tag": null,
+   "touched": 2,
+   "files": [
+    {
+     "kinds": [
+      "semantics",
+      "interaction"
+     ],
+     "path": "src/components/FormField.js"
+    },
+    {
+     "kinds": [
+      "interaction",
+      "style"
+     ],
+     "path": "src/components/SkipLink.js"
+    }
+   ]
+  },
+  {
+   "seq": 4,
+   "short": "c4",
+   "sha": "fixture000000000000000000000000000000004",
+   "message": "Release 1.2",
+   "tag": "v1.2",
+   "touched": 1,
+   "files": [
+    {
+     "kinds": [
+      "content"
+     ],
+     "path": "CHANGELOG.md"
+    }
+   ]
+  },
+  {
+   "seq": 5,
+   "short": "c5",
+   "sha": "fixture000000000000000000000000000000005",
+   "message": "Update README",
+   "tag": null,
+   "touched": 1,
+   "files": [
+    {
+     "kinds": [
+      "content"
+     ],
+     "path": "README.md"
+    }
+   ]
+  },
+  {
+   "seq": 6,
+   "short": "c6",
+   "sha": "fixture000000000000000000000000000000006",
+   "message": "Rebrand: new primary colour",
+   "tag": null,
+   "touched": 1,
+   "files": [
+    {
+     "kinds": [
+      "style"
+     ],
+     "path": "src/components/Button.css"
+    }
+   ]
+  },
+  {
+   "seq": 7,
+   "short": "c7",
+   "sha": "fixture000000000000000000000000000000007",
+   "message": "Close modal on outside click",
+   "tag": null,
+   "touched": 1,
+   "files": [
+    {
+     "kinds": [
+      "interaction"
+     ],
+     "path": "src/components/Modal.js"
+    }
+   ]
+  }
+ ],
+ "sampleEvidence": 24
+}

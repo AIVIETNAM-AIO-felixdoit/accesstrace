@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AccessTrace · living accessibility conformance report</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Every commit tells you which accessibility evidence went stale and which Supports claims in the ACR are no longer proven. Runs on Relate WebAssembly in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#graph-title">Skip to the graph</a>
+  <header class="top">
+    <div class="brand">
+      <h1>AccessTrace</h1>
+      <p class="sub"><span id="product">Fernway Outfitters</span> · WCAG 2.2 Level AA · graph running in your browser on Relate WebAssembly</p>
+    </div>
+    <div class="claim" id="claim" role="status" aria-live="polite">
+      <span class="claim__label">Conformance claim</span>
+      <span class="claim__stamp" id="claim-stamp">Loading</span>
+    </div>
+  </header>
+
+  <ul class="counts" id="counts" aria-label="Criteria by status"></ul>
+  <p class="sample" id="sample" hidden>Sample evidence: the manual test records in this demo are invented and their testers are marked "(demo)". The repository structure and the WCAG criteria are real.</p>
+
+  <main class="layout">
+    <section class="graph-wrap" aria-labelledby="graph-title">
+      <h2 id="graph-title" class="visually-hidden" tabindex="-1">How a change reaches the claim</h2>
+      <p class="flow-hint">A change flows left to right: a commit touches a file, the file defines a component, pages render it, evidence that examined it goes stale, and the criteria it proved lose their support.</p>
+      <div class="graph" id="graph"><p class="loading">Starting Relate WebAssembly and loading the graph…</p></div>
+      <ul class="legend" aria-label="Legend">
+        <li><span class="sw sw--pass" aria-hidden="true">✓</span> Supports / evidence holds</li>
+        <li><span class="sw sw--stale" aria-hidden="true">!</span> Needs re-verification</li>
+        <li><span class="sw sw--fail" aria-hidden="true">✕</span> Does not support</li>
+        <li><span class="sw sw--na" aria-hidden="true">–</span> Not applicable</li>
+        <li><span class="sw sw--none" aria-hidden="true">?</span> Not evaluated</li>
+      </ul>
+    </section>
+
+    <aside class="panel" aria-label="Details">
+      <section class="card" id="commit-card" aria-live="polite"></section>
+      <section class="card" id="detail-card">
+        <h2>Details</h2>
+        <p class="muted">Select any file, component, page, piece of evidence or criterion to see why it has its status.</p>
+      </section>
+    </aside>
+  </main>
+
+  <section class="timeline" aria-labelledby="tl-title">
+    <div class="timeline__head">
+      <h2 id="tl-title">Commit history</h2>
+      <button type="button" class="btn" id="play">Replay the story</button>
+    </div>
+    <label class="visually-hidden" for="range">Show the report as of commit</label>
+    <input type="range" id="range" min="1" max="1" step="1" value="1">
+    <ol class="commits" id="commits"></ol>
+  </section>
+
+  <section class="acr">
+    <details id="acr-details">
+      <summary>Conformance report as a table (the same data as the graph)</summary>
+      <div class="acr__wrap"><table id="acr"></table></div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <p>AccessTrace · built for the Relate by Neo4j Hackathon. Relate is a trademark of Neo4j, Inc.; this project is not endorsed by Neo4j.
+      Graph data: <a href="data/graph.cypher">graph.cypher</a>.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
