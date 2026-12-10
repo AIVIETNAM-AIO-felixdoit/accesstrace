@@ -36,8 +36,6 @@ The relationships that matter: which pages render which components, which files 
 
 ## Features
 
-*Lines marked (coming) are still being built.*
-
 - Impact of a change: `accesstrace impact HEAD~1..HEAD` lists the evidence a commit invalidated, the criteria affected and the pages to retest, by hand or by re-scan. `--working-tree` does the same before you commit.
 - Living ACR: `accesstrace report` generates a VPAT-style report whose statuses follow the code, with the evidence behind every line.
 - Time travel: `accesstrace status --at v1.2` or `report --at REF` shows the ACR as it stood at any past commit.
@@ -186,7 +184,7 @@ accesstrace pr-comment HEAD~1..HEAD      # Markdown for a pull request comment
 | `accesstrace pr-comment [A..B]` | Markdown summary for a pull request |
 | `accesstrace export-web` | Graph for the browser view in `web/data/` |
 
-Tests: `pytest` (37 tests, about 15 seconds).
+Tests: `pytest` (49 tests, about 20 seconds; the MCP tests need `pip install -e ".[mcp]"`).
 
 To scan another repository, copy [`accesstrace.toml`](accesstrace.toml), set the component folders and page files, and run `accesstrace build --repo PATH`.
 
@@ -200,7 +198,7 @@ To scan another repository, copy [`accesstrace.toml`](accesstrace.toml), set the
 | `demo/evidence/manual/*.json`, `demo/evidence/automated/` | Evidence records (one JSON per manual test); `accesstrace record` adds files here |
 | [`accesstrace/data/wcag22.json`](accesstrace/data/wcag22.json) | The 55 WCAG 2.2 A/AA criteria and the kinds of change that can affect each |
 
-Until the real evidence records are committed, `accesstrace demo` loads the sample evidence in [`demo/sample_evidence.py`](demo/sample_evidence.py) and says so; the store and reports in this repository are built that way.
+`accesstrace demo` loads these files; the store and reports in this repository are built from them. If the folders are empty it falls back to the sample evidence in [`demo/sample_evidence.py`](demo/sample_evidence.py) and says so.
 
 ## Results
 
@@ -208,14 +206,14 @@ Replaying the demo history (`accesstrace demo`). "Manual checks to redo" counts 
 
 | Commit | Change | Manual checks to redo | Automated re-scans | Criteria that changed | Claim |
 | --- | --- | --- | --- | --- | --- |
-| `996f2d5` Release 1.2 | audit | | | | Holds |
-| `ec57a6b` Update README | `README.md` | 0 of 170 | none | 0 | Holds |
-| `3bfdaa2` Rebrand: new primary colour | `Button.css` (style) | 58 of 170 | done at this commit: color-contrast fails on Button | 11 | Does not hold |
-| `c30bcd1` Close modal on outside click | `Modal.js` (interaction) | 19 of 170, only on Cart and Checkout | 2 pages | 9 | Does not hold |
+| `96f6c73` Release 1.2 | audit | | | | Holds |
+| `93f1a74` Update README | `README.md` | 0 of 170 | none | 0 | Holds |
+| `a3332b2` Rebrand: new primary colour | `Button.css` (style) | 58 of 170 | done at this commit: color-contrast fails on Button | 11 | Does not hold |
+| `03edc27` Close modal on outside click | `Modal.js` (interaction) | 19 of 170, only on Cart and Checkout | none: axe ran at this commit and finds nothing new | 8 | Does not hold |
 
 Without the graph, a team either re-runs all 170 manual checks after every change or trusts an ACR that no longer matches the code. The README commit changes nothing, which shows the tool does not raise false alarms; the Modal commit is the case automated tools miss: axe reports nothing, but the keyboard test of the dialog no longer proves 2.1.2 and 2.4.3.
 
-These numbers use the sample evidence and will be updated when the real records land.
+These numbers come from the real axe-core scans of every demo commit and the 11 manual records at v1.2 (fictional testers, see [Scope](#scope-what-is-real-and-what-is-sample-data)).
 
 ### Beyond the demo: a real React project
 
