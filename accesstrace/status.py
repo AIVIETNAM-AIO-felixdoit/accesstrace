@@ -134,11 +134,20 @@ def _merge(seen: list, more: list) -> list:
     return out
 
 
-def stale_evidence(conn: relate.Connection, head: int) -> dict[tuple[str, str, str], StaleReason]:
-    """(evidence id, criterion, page) -> why it is stale at commit `head`."""
+def stale_evidence(conn: relate.Connection, head: int, base: int | None = None) -> dict[tuple[str, str, str], StaleReason]:
+    """(evidence id, criterion, page) -> why it is stale at commit `head`.
+
+    With `base`, only commits after `base` count, which answers "what did
+    this range of commits invalidate" (used by impact).
+    """
     stale: dict[tuple[str, str, str], StaleReason] = {}
-    for q in (Q_STALE_PAGE_SCOPE, Q_STALE_EXAMINED_SCOPE):
-        for r in conn.execute(q, {"head": head}):
+    queries = (Q_STALE_PAGE_SCOPE, Q_STALE_EXAMINED_SCOPE)
+    params = {"head": head}
+    if base is not None:
+        queries = tuple(q.replace("c.seq > c0.seq AND", "c.seq > c0.seq AND c.seq > $base AND") for q in queries)
+        params["base"] = base
+    for q in queries:
+        for r in conn.execute(q, params):
             key = (r["evidence"], r["sc"], r["page"])
             kinds = sorted({k for group in r["kinds"] for k in group})
             prev = stale.get(key)

@@ -127,7 +127,17 @@ def ingest_evidence(conn: relate.Connection, cfg: Config) -> dict:
     finally:
         conn.autocommit = True
 
-    return {"manual": len(manual_ids), "automated": len(auto_ids), "bookmarks": [b1, b2]}
+    # Each record keeps the bookmark of the transaction that wrote it, as provenance.
+    for ids, b in ((manual_ids, b1), (auto_ids, b2)):
+        if b:
+            conn.execute("MATCH (e:Evidence) WHERE e.id IN $ids SET e.bookmark = $b", {"ids": ids, "b": b})
+    return {"manual": len(manual_ids), "automated": len(auto_ids), "bookmarks": [b1, b2],
+            "ids": manual_ids + auto_ids}
+
+
+def load_all(conn: relate.Connection, cfg: Config) -> list[str]:
+    """Entry point used by `accesstrace.store.load_evidence` (build and demo)."""
+    return ingest_evidence(conn, cfg)["ids"]
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -373,6 +373,11 @@ def scan(repo: Path, cfg: Config) -> RepoScan:
         s.components[cfg.shared_styles] = shared_styles
         for f in shared_styles:
             s.file_component[f] = cfg.shared_styles
+    missing = [c for c in cfg.every_page if c not in s.components]
+    if missing:
+        raise RepoError(f"[repo].every_page names unknown components: {', '.join(missing)}")
+    for info in s.pages.values():
+        info.renders |= set(cfg.every_page)
     return s
 
 

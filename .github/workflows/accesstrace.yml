@@ -1,0 +1,55 @@
+# AccessTrace PR comment workflow.
+# Evidence in the store is anchored to the commit history of the demo repository (.demo-work),
+# which is generated from demo/app-base/ with fixed hashes by `accesstrace demo --no-web`.
+# To measure what a PR under demo/app-base/** invalidates, this workflow builds .demo-work,
+# applies the PR diff onto it, and runs `accesstrace pr-comment --working-tree`.
+name: AccessTrace PR Comment
+
+on:
+  pull_request:
+    paths:
+      - "demo/app-base/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  pr-comment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install AccessTrace
+        run: pip install -e .
+
+      # The evidence is pinned to the demo commit hashes, which come from the base branch's
+      # demo/app-base. Build from that, then apply the PR's change as uncommitted work.
+      - name: Build demo store from the base branch
+        run: |
+          git diff "origin/${{ github.base_ref }}...HEAD" -- demo/app-base > pr.diff
+          git checkout "origin/${{ github.base_ref }}" -- demo/app-base
+          accesstrace demo --no-web
+
+      - name: Apply PR diff to .demo-work and compute impact
+        run: |
+          if [ -s pr.diff ] && ! git -C .demo-work apply -p3 --3way ../pr.diff; then
+            echo "### AccessTrace: could not apply PR diff cleanly to \`.demo-work\`." > comment.md
+            exit 0
+          fi
+          accesstrace pr-comment --working-tree --repo .demo-work --out comment.md
+
+      - name: Post PR comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body-file comment.md \
+            --edit-last \
+            --create-if-none
