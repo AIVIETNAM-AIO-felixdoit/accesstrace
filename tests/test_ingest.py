@@ -143,6 +143,16 @@ def test_react_typescript_vue_repo(tmp_path):
     assert info["history"][1].touched == {"src/components/Button.tsx": ["style", "structure", "interaction"]}
     conn.close()
 
+    # A layout component rendered around every page.
+    conn = relate.connect(":memory:")
+    cfg.every_page = ["Banner"]
+    s = ingest(conn, repo, cfg)["scan"]
+    assert all("Banner" in p.renders for p in s.pages.values())
+    conn.close()
+    cfg.every_page = ["Nope"]
+    with pytest.raises(RepoError, match="unknown components: Nope"):
+        ingest(relate.connect(":memory:"), repo, cfg)
+
 
 def test_not_a_git_repo(tmp_path):
     conn = relate.connect(":memory:")

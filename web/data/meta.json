@@ -1,69 +1,82 @@
 {
- "nodes": 143,
- "relationships": 436,
+ "nodes": 150,
+ "relationships": 446,
  "commits": [
   {
    "seq": 1,
-   "short": "c1",
-   "sha": "fixture000000000000000000000000000000001",
+   "short": "e1331b8",
+   "sha": "e1331b866b8214847bbf6fbc84339f00dda1293e",
    "message": "Initial storefront",
    "tag": null,
-   "touched": 31,
+   "touched": 35,
    "files": []
   },
   {
    "seq": 2,
-   "short": "c2",
-   "sha": "fixture000000000000000000000000000000002",
+   "short": "e64629d",
+   "sha": "e64629d84854f7f00f92d568086eb2c9d8f5e86e",
    "message": "Add product reviews",
    "tag": null,
-   "touched": 2,
+   "touched": 3,
    "files": [
     {
      "kinds": [
-      "structure",
-      "content"
+      "structure"
      ],
-     "path": "src/components/ProductCard.js"
+     "path": "src/pages/product.js"
     },
     {
      "kinds": [
+      "style",
       "semantics",
       "structure",
       "content"
      ],
      "path": "src/components/Rating.js"
+    },
+    {
+     "kinds": [
+      "structure"
+     ],
+     "path": "src/components/ProductCard.js"
     }
    ]
   },
   {
    "seq": 3,
-   "short": "c3",
-   "sha": "fixture000000000000000000000000000000003",
+   "short": "8c26ce1",
+   "sha": "8c26ce110bd895cdf02abd35dcd305014cddf14d",
    "message": "Accessibility fixes from audit",
    "tag": null,
-   "touched": 2,
+   "touched": 3,
    "files": [
     {
      "kinds": [
-      "semantics",
-      "interaction"
+      "style"
      ],
-     "path": "src/components/FormField.js"
+     "path": "src/styles/base.css"
     },
     {
      "kinds": [
-      "interaction",
-      "style"
+      "semantics",
+      "structure",
+      "content"
      ],
-     "path": "src/components/SkipLink.js"
+     "path": "src/components/SearchBox.js"
+    },
+    {
+     "kinds": [
+      "semantics",
+      "content"
+     ],
+     "path": "src/components/ProductCard.js"
     }
    ]
   },
   {
    "seq": 4,
-   "short": "c4",
-   "sha": "fixture000000000000000000000000000000004",
+   "short": "996f2d5",
+   "sha": "996f2d525a614e3dbc765193692361c5d054d359",
    "message": "Release 1.2",
    "tag": "v1.2",
    "touched": 1,
@@ -78,8 +91,8 @@
   },
   {
    "seq": 5,
-   "short": "c5",
-   "sha": "fixture000000000000000000000000000000005",
+   "short": "ec57a6b",
+   "sha": "ec57a6b62c8ed65764897d60a2e642dbd9f27317",
    "message": "Update README",
    "tag": null,
    "touched": 1,
@@ -94,8 +107,8 @@
   },
   {
    "seq": 6,
-   "short": "c6",
-   "sha": "fixture000000000000000000000000000000006",
+   "short": "3bfdaa2",
+   "sha": "3bfdaa287290b8b9e6fc9b439309f26dbd84e5de",
    "message": "Rebrand: new primary colour",
    "tag": null,
    "touched": 1,
@@ -110,8 +123,8 @@
   },
   {
    "seq": 7,
-   "short": "c7",
-   "sha": "fixture000000000000000000000000000000007",
+   "short": "c30bcd1",
+   "sha": "c30bcd14bd926ea2d00a49891ec802a78dba41ea",
    "message": "Close modal on outside click",
    "tag": null,
    "touched": 1,

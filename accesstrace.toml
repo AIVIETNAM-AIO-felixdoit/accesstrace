@@ -11,6 +11,8 @@ pages = ["*.html"]
 aliases = {}
 # Name of the component that groups stylesheets every page links (base.css).
 shared_styles = "GlobalStyles"
+# Layout components rendered around every page (a React App shell's Header).
+every_page = []
 # Read at most this many commits of first-parent history.
 max_commits = 500
 
