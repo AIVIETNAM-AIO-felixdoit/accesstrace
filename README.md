@@ -126,6 +126,6 @@ Each criterion then gets a VPAT status (Supports, Partially Supports, Does Not S
 | Library or asset | Use | License |
 | --- | --- | --- |
 | [Relate](https://github.com/relatedb/relate) (`relate-db`, `@relate/relate-wasm`) | Embedded graph database | Apache-2.0 |
-| [axe-core](https://github.com/dequelabs/axe-core) | Automated accessibility scans (coming) | MPL-2.0 |
+| [axe-core](https://github.com/dequelabs/axe-core) 4.14.1, vendored unmodified in `accesstrace/vendor/axe-core/` | Automated accessibility scans | MPL-2.0 |
 
 AccessTrace is licensed under the [Apache License 2.0](LICENSE).
