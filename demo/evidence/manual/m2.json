@@ -1,0 +1,21 @@
+{
+  "id": "M2",
+  "method": "assistive-tech",
+  "tester": "Sam Okafor (demo)",
+  "date": "2026-12-11",
+  "commit": "v1.2",
+  "pages": [
+    "product"
+  ],
+  "components": [],
+  "criteria": [
+    "1.1.1",
+    "1.3.1",
+    "2.5.3",
+    "4.1.2",
+    "4.1.3"
+  ],
+  "result": "pass",
+  "notes": "NVDA with Firefox. Rating is read as 'Rated 5 out of 5'; Add to cart announces the status message.",
+  "sample": true
+}

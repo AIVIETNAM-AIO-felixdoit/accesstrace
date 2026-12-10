@@ -1,0 +1,26 @@
+# AccessTrace settings. Every key is optional; these values fit the demo
+# storefront that `python demo/history.py` builds in .demo-work/.
+
+[repo]
+# Folders whose files are components. Button.js + Button.css -> Button.
+components = ["src/components"]
+# Page files, matched from the repository root. HTML pages or page modules
+# such as "src/pages/*.tsx" or "app/**/page.tsx".
+pages = ["*.html"]
+# Import aliases, e.g. { "@/" = "src/" } for `import x from "@/components/x"`.
+aliases = {}
+# Name of the component that groups stylesheets every page links (base.css).
+shared_styles = "GlobalStyles"
+# Read at most this many commits of first-parent history.
+max_commits = 500
+
+[claim]
+id = "wcag22aa"
+title = "Fernway Outfitters conforms to WCAG 2.2 Level AA"
+
+[store]
+path = "store/acr.rl"
+
+[evidence]
+manual = "demo/evidence/manual"
+automated = "demo/evidence/automated"
