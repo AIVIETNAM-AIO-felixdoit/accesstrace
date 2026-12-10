@@ -19,7 +19,7 @@ export function startCarousel(root) {
   const slides = [...root.querySelectorAll(".carousel__slide")];
   let i = 0, playing = true;
   const show = (n) => { slides[i].hidden = true; i = (n + slides.length) % slides.length; slides[i].hidden = false; };
-  const timer = setInterval(() => playing && show(i + 1), 6000);
+  const timer = setInterval(() => playing && show(i + 1), 3000);
   root.querySelector("#carousel-next").addEventListener("click", () => show(i + 1));
   const toggle = root.querySelector("#carousel-toggle");
   toggle.addEventListener("click", () => {
