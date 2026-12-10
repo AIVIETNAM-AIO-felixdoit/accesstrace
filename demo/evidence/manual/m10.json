@@ -1,0 +1,22 @@
+{
+  "id": "M10",
+  "method": "manual",
+  "tester": "Sam Okafor (demo)",
+  "date": "2026-12-11",
+  "commit": "v1.2",
+  "pages": [
+    "checkout"
+  ],
+  "components": [
+    "Modal",
+    "FormField"
+  ],
+  "criteria": [
+    "3.2.1",
+    "3.2.2",
+    "3.3.4"
+  ],
+  "result": "pass",
+  "notes": "Order summary can be reviewed before placing the order. Focus and input do not change context on their own.",
+  "sample": true
+}

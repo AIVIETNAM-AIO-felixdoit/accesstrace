@@ -1,0 +1,24 @@
+{
+  "id": "M3",
+  "method": "manual",
+  "tester": "Lan Pham (demo)",
+  "date": "2026-12-11",
+  "commit": "v1.2",
+  "pages": [
+    "home",
+    "products",
+    "product",
+    "cart",
+    "checkout",
+    "account"
+  ],
+  "components": [],
+  "criteria": [
+    "1.4.1",
+    "1.4.3",
+    "1.4.11"
+  ],
+  "result": "pass",
+  "notes": "Contrast checked with a colour picker, including hover and focus states. Text at least 4.5:1, focus ring and borders at least 3:1.",
+  "sample": true
+}

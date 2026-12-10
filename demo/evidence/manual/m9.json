@@ -1,0 +1,19 @@
+{
+  "id": "M9",
+  "method": "manual",
+  "tester": "Lan Pham (demo)",
+  "date": "2026-12-11",
+  "commit": "v1.2",
+  "pages": [
+    "account"
+  ],
+  "components": [
+    "FormField"
+  ],
+  "criteria": [
+    "3.3.8"
+  ],
+  "result": "pass",
+  "notes": "Sign-in allows paste and password managers; no cognitive test.",
+  "sample": true
+}

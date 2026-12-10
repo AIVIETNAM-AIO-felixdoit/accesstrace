@@ -1,0 +1,29 @@
+{
+  "id": "M7",
+  "method": "manual",
+  "tester": "Lan Pham (demo)",
+  "date": "2026-12-11",
+  "commit": "v1.2",
+  "pages": [
+    "home",
+    "products",
+    "product",
+    "cart",
+    "checkout",
+    "account"
+  ],
+  "components": [
+    "Header",
+    "Footer",
+    "NavMenu"
+  ],
+  "criteria": [
+    "2.4.5",
+    "3.2.3",
+    "3.2.4",
+    "3.2.6"
+  ],
+  "result": "pass",
+  "notes": "Navigation, search and the help link appear in the same place and order on every page.",
+  "sample": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "NA-1",
+  "method": "review",
+  "tester": "Lan Pham (demo)",
+  "date": "2026-12-11",
+  "commit": "v1.2",
+  "pages": [
+    "home",
+    "products",
+    "product",
+    "cart",
+    "checkout",
+    "account"
+  ],
+  "components": [],
+  "criteria": [
+    "1.2.1",
+    "1.2.2",
+    "1.2.3",
+    "1.2.4",
+    "1.2.5",
+    "1.4.2",
+    "2.5.1",
+    "2.5.4",
+    "2.5.7"
+  ],
+  "result": "not-applicable",
+  "notes": "Not applicable: The store has no audio, video, multipoint or path gestures, motion actuation or dragging. 1.2.x: no prerecorded or live audio or video anywhere in the store.",
+  "sample": true
+}

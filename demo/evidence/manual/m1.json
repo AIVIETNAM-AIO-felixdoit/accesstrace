@@ -1,0 +1,22 @@
+{
+  "id": "M1",
+  "method": "manual",
+  "tester": "Lan Pham (demo)",
+  "date": "2026-12-11",
+  "commit": "v1.2",
+  "pages": [
+    "cart",
+    "checkout"
+  ],
+  "components": [],
+  "criteria": [
+    "2.1.1",
+    "2.1.2",
+    "2.4.3",
+    "2.4.7",
+    "2.4.11"
+  ],
+  "result": "pass",
+  "notes": "Keyboard only, Chrome. Cart: Shipping options opens with Enter, focus moves to Close, Tab and Shift+Tab stay inside the dialog, Escape closes it and focus returns to Shipping options. Checkout: same for Review order / Order summary. Focus ring visible on every control.",
+  "sample": true
+}

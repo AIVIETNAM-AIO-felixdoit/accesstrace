@@ -1,0 +1,26 @@
+{
+  "id": "M11",
+  "method": "manual",
+  "tester": "Lan Pham (demo)",
+  "date": "2026-12-11",
+  "commit": "v1.2",
+  "pages": [
+    "home",
+    "products",
+    "product",
+    "cart",
+    "checkout",
+    "account"
+  ],
+  "components": [],
+  "criteria": [
+    "1.3.3",
+    "1.4.5",
+    "1.4.13",
+    "2.1.4",
+    "2.5.2"
+  ],
+  "result": "pass",
+  "notes": "No instructions rely on shape or position, no images of text, no content that appears on hover, no single-key shortcuts, buttons act on release.",
+  "sample": true
+}
