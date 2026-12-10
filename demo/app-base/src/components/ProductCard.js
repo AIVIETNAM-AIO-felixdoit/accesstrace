@@ -7,6 +7,6 @@ export function ProductCard(p) {
     <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
     ${Rating(p.stars, p.reviews)}
     <p class="price">€${p.price}</p>
-    ${Button({ label: "Add to cart", ariaLabel: `Add ${p.name} to cart` })}
+    ${Button({ label: "Add to cart", ariaLabel: `Add to cart: ${p.name}` })}
   </article>`;
 }
