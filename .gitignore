@@ -8,3 +8,4 @@ HACKATHON.md
 .pytest_cache/
 *.egg-info/
 store/*.building.rl
+examples/**/*.rl
