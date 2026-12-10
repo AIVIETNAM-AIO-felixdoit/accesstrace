@@ -29,12 +29,16 @@ jobs:
       - name: Install AccessTrace
         run: pip install -e .
 
-      - name: Build demo store and repository
-        run: accesstrace demo --no-web
+      # The evidence is pinned to the demo commit hashes, which come from the base branch's
+      # demo/app-base. Build from that, then apply the PR's change as uncommitted work.
+      - name: Build demo store from the base branch
+        run: |
+          git diff "origin/${{ github.base_ref }}...HEAD" -- demo/app-base > pr.diff
+          git checkout "origin/${{ github.base_ref }}" -- demo/app-base
+          accesstrace demo --no-web
 
       - name: Apply PR diff to .demo-work and compute impact
         run: |
-          git diff "origin/${{ github.base_ref }}...HEAD" -- demo/app-base > pr.diff
           if [ -s pr.diff ] && ! git -C .demo-work apply -p3 --3way ../pr.diff; then
             echo "### AccessTrace: could not apply PR diff cleanly to \`.demo-work\`." > comment.md
             exit 0
