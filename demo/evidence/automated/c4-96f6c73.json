@@ -1,0 +1,23 @@
+{
+  "axe_version": "4.14.1",
+  "commit": "96f6c73a4eb565734ac93ee369285ad4f934f81d",
+  "pages": {
+    "account.html": [],
+    "cart.html": [],
+    "checkout.html": [],
+    "index.html": [],
+    "product.html": [],
+    "products.html": []
+  },
+  "run_only": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "subject": "Release 1.2",
+  "tags_at_commit": [
+    "v1.2"
+  ]
+}

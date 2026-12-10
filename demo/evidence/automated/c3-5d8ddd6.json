@@ -1,0 +1,21 @@
+{
+  "axe_version": "4.14.1",
+  "commit": "5d8ddd62ea7f28e1517278b40e239f29e5188026",
+  "pages": {
+    "account.html": [],
+    "cart.html": [],
+    "checkout.html": [],
+    "index.html": [],
+    "product.html": [],
+    "products.html": []
+  },
+  "run_only": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "subject": "Accessibility fixes from audit",
+  "tags_at_commit": []
+}

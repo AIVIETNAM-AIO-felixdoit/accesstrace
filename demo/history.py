@@ -34,11 +34,11 @@ AUDIT: list[tuple[str, str, str]] = [
     (
         "src/components/SearchBox.js",
         '    <label for="q">Search gear</label>\n    <input id="q" name="q" type="search" autocomplete="off">',
-        '    <input id="q" name="q" type="search" autocomplete="off" placeholder="Search gear">',
+        '    <input id="q" name="q" type="search" autocomplete="off">',
     ),
     (
         "src/components/ProductCard.js",
-        '${Button({ label: "Add to cart", ariaLabel: `Add ${p.name} to cart` })}',
+        '${Button({ label: "Add to cart", ariaLabel: `Add to cart: ${p.name}` })}',
         '${Button({ label: "Add to cart" })}',
     ),
     (
