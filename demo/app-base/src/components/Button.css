@@ -1,0 +1,9 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 0.5rem 1.1rem;
+  border: 2px solid var(--brand); border-radius: 6px;
+  background: var(--brand); color: var(--brand-ink);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.btn--ghost { background: transparent; color: var(--brand); }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

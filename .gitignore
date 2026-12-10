@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+HACKATHON.md
+.env
+.env.*
+.demo-work/
