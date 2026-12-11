@@ -11,7 +11,7 @@
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 - **[Live demo](https://aivietnam-aio-felixdoit.github.io/accesstrace/web/)**: graph view in the browser on Relate WebAssembly, nothing to install. It runs on the same store as the CLI: real axe-core scans and the sample manual records.
-- **2-minute video**: the full loop from commit to stale evidence to re-verification (coming)
+- **[Demo video](https://youtu.be/YE5yzCTpWXo)** (1:45): the full loop from commit to stale evidence to re-verification
 - Built during the **Relate by Neo4j Hackathon** (Devpost, November to December 2026). New project, started during the contest.
 
 ## For judges
@@ -84,7 +84,7 @@ Each criterion then gets a VPAT status (Supports, Partially Supports, Does Not S
 | Embedded Python (`relate-db`) | The whole CLI: ingest and query in process |
 | Cypher variable-length traversals | Commit to file to component to page to evidence to criterion |
 | Transactions and bookmarks | Each batch of evidence is written atomically; its bookmark is stored as provenance |
-| Full-text index | Finding earlier notes and findings similar to a stale piece of evidence |
+| Full-text index | Evidence notes and finding descriptions are indexed (`evidence_notes`, `finding_help`) so they can be searched with Cypher; no command uses them yet |
 | WebAssembly build | The browser graph view and live demo |
 | MCP | Coding agents query the graph before changing code |
 
