@@ -100,7 +100,22 @@ function loadModel() {
   const coversOf = groupBy(covers, "ev", "page");
   const provesOf = {};
   for (const r of proves) (provesOf[r.ev] ||= []).push(r);
-  return { pages, comps, uses, usesOf, renders, rendersOf, reach, files, evidence, coversOf, examinedOf, provesOf, findings, criteria, claim };
+  // One node per manual record; automated scans are one node per page that shows the newest scan.
+  const evNodes = [], nodeOfEv = {};
+  for (const e of [...evidence].sort((a, b) => a.seq - b.seq)) {
+    const page = (coversOf[e.id] || [])[0];
+    const gid = e.method === "automated" && page ? `axe-${page}` : e.id;
+    let n = evNodes.find((x) => x.gid === gid);
+    if (!n) evNodes.push((n = { gid, key: `e:${gid}`, method: e.method, group: gid !== e.id, page, members: [] }));
+    n.members.push(e);
+    nodeOfEv[e.id] = n.key;
+  }
+  for (const n of evNodes) {
+    n.pages = [...new Set(n.members.flatMap((e) => coversOf[e.id] || []))];
+    n.examined = [...new Set(n.members.flatMap((e) => examinedOf[e.id] || []))];
+    n.scs = [...new Set(n.members.flatMap((e) => (provesOf[e.id] || []).map((r) => r.sc)))];
+  }
+  return { pages, comps, uses, usesOf, renders, rendersOf, reach, files, evidence, evNodes, nodeOfEv, coversOf, examinedOf, provesOf, findings, criteria, claim };
 }
 
 function groupBy(rows, k, v) {
@@ -116,9 +131,9 @@ function computeLayout() {
   const avg = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 99);
   const compScore = (name) => avg(M.pages.filter((p) => M.reach[p.name].has(name)).map((p) => pageIdx[p.name]));
   const comps = [...M.comps].sort((a, b) => compScore(a.name) - compScore(b.name) || a.name.localeCompare(b.name));
-  const evs = [...M.evidence].sort((a, b) =>
-    avg((M.coversOf[a.id] || []).map((p) => pageIdx[p])) - avg((M.coversOf[b.id] || []).map((p) => pageIdx[p])) ||
-    a.seq - b.seq || a.id.localeCompare(b.id));
+  const evs = [...M.evNodes].sort((a, b) =>
+    avg(a.pages.map((p) => pageIdx[p])) - avg(b.pages.map((p) => pageIdx[p])) ||
+    Number(b.group) - Number(a.group) || a.members[0].seq - b.members[0].seq || a.gid.localeCompare(b.gid));
 
   const top = 54, avail = 640, H = top + avail + 26;
   const spread = (n, max) => {
@@ -130,7 +145,7 @@ function computeLayout() {
   const yc = spread(comps.length, 46), yp = spread(M.pages.length, 96), ye = spread(evs.length, 30);
   comps.forEach((c, i) => (pos[`c:${c.name}`] = { x: 248, y: yc(i), w: 124, h: 22 }));
   M.pages.forEach((p, i) => (pos[`p:${p.name}`] = { x: 432, y: yp(i), w: 128, h: 34 }));
-  evs.forEach((e, i) => (pos[`e:${e.id}`] = { x: 616, y: ye(i), w: 132, h: 20 }));
+  evs.forEach((e, i) => (pos[e.key] = { x: 616, y: ye(i), w: 132, h: 20 }));
 
   const targetY = (f) => {
     if (!f.target) return 1e6;
@@ -179,10 +194,10 @@ function drawGraph() {
     edgesEl.push({ from: `c:${u.b}`, to: `c:${u.a}`, el });
   }
   for (const r of M.renders) edge(`c:${r.comp}`, `p:${r.page}`, right(`c:${r.comp}`), left(`p:${r.page}`));
-  for (const e of M.evidence) {
-    for (const p of M.coversOf[e.id] || []) edge(`p:${p}`, `e:${e.id}`, right(`p:${p}`), left(`e:${e.id}`));
-    for (const c of M.examinedOf[e.id] || []) edge(`c:${c}`, `e:${e.id}`, right(`c:${c}`), left(`e:${e.id}`), { "stroke-dasharray": "3 3" });
-    for (const r of M.provesOf[e.id] || []) edge(`e:${e.id}`, `s:${r.sc}`, right(`e:${e.id}`), left(`s:${r.sc}`));
+  for (const n of M.evNodes) {
+    for (const p of n.pages) edge(`p:${p}`, n.key, right(`p:${p}`), left(n.key));
+    for (const c of n.examined) edge(`c:${c}`, n.key, right(`c:${c}`), left(n.key), { "stroke-dasharray": "3 3" });
+    for (const sc of n.scs) edge(n.key, `s:${sc}`, right(n.key), left(`s:${sc}`));
   }
   const g = L.grid;
   edge("grid", "claim", [g.gx + g.gw + 4, g.gy + g.gh / 2], left("claim"));
@@ -210,12 +225,12 @@ function drawGraph() {
     svg("text", { x: p.x + 8, y: p.y + 11, class: "mono", fill: "#6b6658" }, n).textContent = pg.route;
   }
   for (const e of L.evs) {
-    const k = `e:${e.id}`, p = P[k];
-    const n = node(gNodes, k, "ev", `Evidence ${e.id}, ${e.method}`);
+    const k = e.key, p = P[k];
+    const n = node(gNodes, k, "ev", e.group ? `Automated scans of ${e.page}` : `Evidence ${e.gid}, ${e.method}`);
     svg("rect", { class: "box", x: p.x, y: p.y - p.h / 2, width: p.w, height: p.h, rx: 4 }, n);
     svg("circle", { cx: p.x + 11, cy: p.y, r: 6.5, class: "dot st-none" }, n);
     svg("text", { x: p.x + 11, y: p.y + 3.5, class: "badge", "text-anchor": "middle" }, n).textContent = "";
-    svg("text", { x: p.x + 23, y: p.y + 4, class: "mono" }, n).textContent = trunc(e.id.startsWith("axe-") ? e.id.replace(/^axe-/, "").replace(/-(?=[^-]+$)/, " ") : e.id, 14);
+    svg("text", { x: p.x + 23, y: p.y + 4, class: "mono" }, n).textContent = trunc(e.group ? e.page : e.gid, 14);
     svg("text", { x: p.x + p.w - 6, y: p.y + 4, "text-anchor": "end", fill: "#6b6658", "font-size": 10 }, n).textContent = METHOD[e.method] || e.method;
   }
   for (const c of M.criteria) {
@@ -292,6 +307,15 @@ function setHead(seq, animate = true) {
   if (selected) renderDetail(selected);
 }
 
+// The record a node stands for at the current head: for grouped scans, the newest one so far.
+function activeEvidence(n) {
+  return n.members.filter((e) => e.seq <= head).at(-1) ?? n.members[0];
+}
+
+function nodeState(n) {
+  return evidenceState(activeEvidence(n).id);
+}
+
 function evidenceState(id) {
   const e = M.evidence.find((x) => x.id === id);
   if (e.seq > head) return "future";
@@ -315,8 +339,8 @@ function paintStatus(s, prev, animate) {
       rect.style.transitionDelay = `${DELAY.crit}ms`;
     } else rect.style.transitionDelay = "0ms";
   }
-  for (const e of M.evidence) {
-    const n = nodesEl.get(`e:${e.id}`), st = evidenceState(e.id);
+  for (const ev of M.evNodes) {
+    const e = activeEvidence(ev), n = nodesEl.get(ev.key), st = nodeState(ev);
     n.classList.toggle("future", st === "future");
     const dot = n.querySelector(".dot"), badge = n.querySelector(".badge");
     const cls = { future: "none", superseded: "na" }[st] || st;
@@ -324,7 +348,7 @@ function paintStatus(s, prev, animate) {
     dot.style.transitionDelay = animate ? `${DELAY.ev}ms` : "0ms";
     badge.textContent = st === "future" ? "" : st === "superseded" ? "·" : MARK[cls];
     const label = st === "future" ? "not recorded yet at this commit" : st === "superseded" ? "replaced by a newer record" : { pass: "holds", stale: "stale", fail: "fails", na: "not applicable" }[st];
-    n.setAttribute("aria-label", `Evidence ${e.id}, ${e.method}, ${label}`);
+    n.setAttribute("aria-label", ev.group ? `Automated scans of ${ev.page}: newest ${st === "future" ? "not run yet" : `${e.id}, ${label}`}` : `Evidence ${e.id}, ${e.method}, ${label}`);
   }
   const claimCls = CLAIM_CLASS[s.claim];
   const stamp = $("claim-stamp");
@@ -360,24 +384,24 @@ function paintPropagation(seq, animate) {
           const isPage = (file.labels || []).includes("Page");
           const tKey = `${isPage ? "p" : "c"}:${file.target}`;
           link(`f:${f}`, tKey);
-          if (isPage) { link(tKey, `e:${e.id}`); }
+          if (isPage) { link(tKey, M.nodeOfEv[e.id]); }
           else if (scopeRoots) {
             const path = M.reach[e.page]?.get(file.target);
             if (!path) continue;
             const chain = [...path].reverse(); // touched component ... rendered component
             for (let i = 0; i < chain.length - 1; i++) link(`c:${chain[i]}`, `c:${chain[i + 1]}`);
             link(`c:${chain.at(-1)}`, `p:${e.page}`);
-            link(`p:${e.page}`, `e:${e.id}`);
+            link(`p:${e.page}`, M.nodeOfEv[e.id]);
           } else {
             for (const root of M.examinedOf[e.id]) {
               const path = bfs(root, file.target);
               if (!path) continue;
               const chain = [...path].reverse();
               for (let i = 0; i < chain.length - 1; i++) link(`c:${chain[i]}`, `c:${chain[i + 1]}`);
-              link(`c:${root}`, `e:${e.id}`);
+              link(`c:${root}`, M.nodeOfEv[e.id]);
             }
           }
-          link(`e:${e.id}`, `s:${c.sc}`);
+          link(M.nodeOfEv[e.id], `s:${c.sc}`);
         }
       }
       if (e.state === "fail" && e.seq === seq) {
@@ -389,8 +413,8 @@ function paintPropagation(seq, animate) {
             link(`c:${chain.at(-1)}`, `p:${e.page}`);
           }
           for (const file of M.files.filter((x) => x.target === f.comp && touched.has(x.path))) link(`f:${file.path}`, `c:${f.comp}`);
-          link(`p:${e.page}`, `e:${e.id}`);
-          link(`e:${e.id}`, `s:${c.sc}`);
+          link(`p:${e.page}`, M.nodeOfEv[e.id]);
+          link(M.nodeOfEv[e.id], `s:${c.sc}`);
         }
       }
     }
@@ -479,7 +503,7 @@ function reasonText(r) {
 
 function renderDetail(key) {
   const card = $("detail-card");
-  const [kind, id] = key === "claim" ? ["claim", ""] : [key[0], key.slice(2)];
+  let [kind, id] = key === "claim" ? ["claim", ""] : [key[0], key.slice(2)];
   let html = "";
   if (kind === "s") {
     const c = statusNow.criteria.find((x) => x.sc === id);
@@ -500,9 +524,11 @@ function renderDetail(key) {
       html += `</div>`;
     }
   } else if (kind === "e") {
-    const e = M.evidence.find((x) => x.id === id);
-    const st = evidenceState(id);
-    html = `<h2>Evidence <code>${esc(e.id)}</code></h2>
+    const node = M.evNodes.find((x) => x.gid === id);
+    const e = activeEvidence(node), st = evidenceState(e.id);
+    id = e.id;
+    html = (node.group ? `<p class="muted">Automated axe-core scans of ${esc(node.page)}: ${node.members.length} runs. Showing the newest one at ${esc(commitLabel(head))}.</p>` : "") +
+      `<h2>Evidence <code>${esc(e.id)}</code></h2>
       <dl class="kv"><dt>Method</dt><dd>${esc(e.method)}</dd><dt>By</dt><dd>${esc(e.tester)}</dd>
       <dt>Observed at</dt><dd>${esc(commitLabel(e.seq))}</dd><dt>Status</dt><dd>${esc({ future: "not recorded yet at this commit", superseded: "replaced by a newer record", pass: "holds", stale: "stale: needs re-verification", fail: "fails", na: "not applicable" }[st] || st)}</dd>
       <dt>Pages</dt><dd>${esc((M.coversOf[id] || []).join(", "))}</dd>
@@ -531,7 +557,7 @@ function renderDetail(key) {
     const p = M.pages.find((x) => x.name === id);
     const comps = [...M.reach[id].keys()];
     html = `<h2>${esc(p.title)}</h2><p><code>${esc(p.route)}</code></p><h3>Renders</h3><p>${esc(comps.join(", "))}</p>
-      <h3>Evidence covering it</h3><p>${M.evidence.filter((e) => (M.coversOf[e.id] || []).includes(id)).map((e) => `<code>${esc(e.id)}</code>`).join(" ")}</p>`;
+      <h3>Evidence covering it</h3><p>${M.evNodes.filter((n) => n.pages.includes(id)).map((n) => n.group ? `axe-core scans (${n.members.length} runs)` : `<code>${esc(n.gid)}</code>`).join(" ")}</p>`;
   } else if (kind === "f") {
     const f = M.files.find((x) => x.path === id);
     const hits = meta.commits.filter((c) => (c.files || []).some((x) => x.path === id));

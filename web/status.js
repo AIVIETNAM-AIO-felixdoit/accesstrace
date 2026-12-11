@@ -7,14 +7,20 @@ const PROVES = "SUPPORTS|REFUTES|NOT_APPLICABLE";
 // component inside the scope the evidence examined, with a kind of change
 // that can affect the criterion it proves. A "not applicable" note only goes
 // stale when new media or structure arrives.
+// Starts from the commits in range and walks up to the pages they reach, so only evidence on
+// those pages is expanded. Starting from every evidence x criterion pair took ~3 s per commit.
 export const Q_STALE_PAGE_SCOPE = `
-MATCH (e:Evidence)-[:OBSERVED_AT]->(c0:Commit), (e)-[r:${PROVES}]->(sc:Criterion),
-      (e)-[:COVERS]->(p:Page)-[:RENDERS|USES*0..6]->(x)
-WHERE NOT (e)-[:EXAMINED]->()
-MATCH (f:File)-[:DEFINES]->(x), (c:Commit)-[t:TOUCHED]->(f)
-WITH e, c0, sc, p, x, r, f, c, t,
+MATCH (:Evidence)-[:OBSERVED_AT]->(m:Commit) WITH min(m.seq) AS first
+MATCH (c:Commit)-[t:TOUCHED]->(f:File)-[:DEFINES]->(x)
+WHERE c.seq > first AND c.seq <= $head
+MATCH (p:Page)-[:RENDERS|USES*0..6]->(x)
+WITH DISTINCT c, t, f, x, p
+MATCH (e:Evidence)-[:COVERS]->(p), (e)-[:OBSERVED_AT]->(c0:Commit)
+WHERE c.seq > c0.seq AND NOT (e)-[:EXAMINED]->()
+MATCH (e)-[r:${PROVES}]->(sc:Criterion)
+WITH e, sc, p, x, f, c, t,
      CASE type(r) WHEN 'NOT_APPLICABLE' THEN ['media', 'structure'] ELSE sc.affected_by END AS relevant
-WHERE c.seq > c0.seq AND c.seq <= $head AND any(k IN t.kinds WHERE k IN relevant)
+WHERE any(k IN t.kinds WHERE k IN relevant)
 RETURN e.id AS evidence, sc.sc AS sc, p.name AS page,
        collect(DISTINCT c.seq) AS commits, collect(DISTINCT x.name) AS via,
        collect(DISTINCT f.path) AS files, collect(DISTINCT [k IN t.kinds WHERE k IN relevant]) AS kinds`;

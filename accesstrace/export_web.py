@@ -52,16 +52,17 @@ def export(conn: relate.Connection) -> tuple[str, dict]:
     rels = [row["r"] for row in conn.execute("MATCH ()-[r]->() RETURN r ORDER BY id(r)")]
     index = {n.id: i for i, n in enumerate(nodes)}
 
-    lines = ["// AccessTrace graph, exported from Relate for the browser view.",
-             f"// {len(nodes)} nodes, {len(rels)} relationships.",
-             "// _x is a temporary key used only while loading; it is removed at the end."]
+    # One CREATE statement: relationships refer to nodes by variable, so loading needs no
+    # lookups. One MATCH per relationship scanned every node and took ~15 s in the browser.
+    parts = []
     for n in nodes:
         labels = "".join(f":`{label}`" for label in n.labels)
-        lines.append(f"CREATE (n{labels}{props(dict(n.properties), {'_x': index[n.id]})});")
+        parts.append(f"(n{index[n.id]}{labels}{props(dict(n.properties))})")
     for r in rels:
-        a, b = index[r.start], index[r.end]
-        lines.append(f"MATCH (a {{_x: {a}}}), (b {{_x: {b}}}) CREATE (a)-[:`{r.type}`{props(dict(r.properties))}]->(b);")
-    lines.append("MATCH (n) REMOVE n._x;")
+        parts.append(f"(n{index[r.start]})-[:`{r.type}`{props(dict(r.properties))}]->(n{index[r.end]})")
+    lines = ["// AccessTrace graph, exported from Relate for the browser view.",
+             f"// {len(nodes)} nodes, {len(rels)} relationships, created in one statement.",
+             "CREATE " + ",\n       ".join(parts) + ";"]
 
     commits = [dict(row) for row in conn.execute(
         "MATCH (c:Commit) OPTIONAL MATCH (c)-[t:TOUCHED]->(f:File) "
