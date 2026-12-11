@@ -28,7 +28,13 @@
     <section class="graph-wrap" aria-labelledby="graph-title">
       <h2 id="graph-title" class="visually-hidden" tabindex="-1">How a change reaches the claim</h2>
       <p class="flow-hint">A change flows left to right: a commit touches a file, the file defines a component, pages render it, evidence that examined it goes stale, and the criteria it proved lose their support.</p>
-      <div class="graph" id="graph"><p class="loading">Starting Relate WebAssembly and loading the graph…</p></div>
+      <div class="graph" id="graph">
+        <div class="loading" role="status" aria-live="polite">
+          <p id="load-step">Downloading Relate WebAssembly (about 9.5 MB, only the first time)…</p>
+          <div class="load-bar" aria-hidden="true"><div class="load-fill" id="load-fill"></div></div>
+          <p class="load-note">The whole graph database runs in this tab. Nothing is sent to a server.</p>
+        </div>
+      </div>
       <ul class="legend" aria-label="Legend">
         <li><span class="sw sw--pass" aria-hidden="true">✓</span> Supports / evidence holds</li>
         <li><span class="sw sw--stale" aria-hidden="true">!</span> Needs re-verification</li>

@@ -34,14 +34,48 @@ boot().catch((err) => {
   $("graph").innerHTML = `<p class="loading">Could not start the graph: ${esc(err.message)}</p>`;
 });
 
+// Loading message: the WASM download is the slow part, so it shows real progress.
+function loadStep(text, fraction) {
+  const step = document.getElementById("load-step"), fill = document.getElementById("load-fill");
+  if (step && text) step.textContent = text;
+  if (fill && fraction != null) fill.style.width = `${Math.round(fraction * 100)}%`;
+}
+const nextPaint = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+
+async function fetchWithProgress(url, onProgress) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  const total = Number(res.headers.get("content-length")) || 0;
+  if (!res.body || !total) return res.arrayBuffer();
+  const reader = res.body.getReader(), chunks = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value); got += value.length;
+    onProgress(Math.min(1, got / total));
+  }
+  const out = new Uint8Array(got);
+  let o = 0;
+  for (const c of chunks) { out.set(c, o); o += c.length; }
+  return out.buffer;
+}
+
 async function boot() {
-  await init();
-  const db = new RelateDb();
-  const [script, metaJson] = await Promise.all([
+  const dataP = Promise.all([
     fetch("data/graph.cypher").then((r) => r.text()),
     fetch("data/meta.json").then((r) => r.json()),
   ]);
+  const wasm = await fetchWithProgress(new URL("./vendor/relate/relate_bg.wasm", import.meta.url), (f) =>
+    loadStep(`Downloading Relate WebAssembly: ${Math.round(f * 100)}% of about 9.5 MB…`, f * 0.7));
+  loadStep("Starting Relate WebAssembly…", 0.72);
+  await nextPaint();
+  await init({ module_or_path: wasm });
+  const db = new RelateDb();
+  const [script, metaJson] = await dataP;
   meta = metaJson;
+  loadStep(`Loading the graph into Relate: ${meta.nodes} nodes, ${meta.relationships} relationships…`, 0.8);
+  await nextPaint();
   const failed = db.executeScript(script, null).map(JSON.parse).find((e) => e.error);
   if (failed) throw new Error(failed.error.message || JSON.stringify(failed.error));
   run = (q, p = {}) => {
@@ -49,6 +83,8 @@ async function boot() {
     if (r.error) throw new Error(r.error.message || JSON.stringify(r.error));
     return r.rows;
   };
+  loadStep("Computing the conformance report at every commit…", 0.92);
+  await nextPaint();
   M = loadModel();
   L = computeLayout();
   drawGraph();
