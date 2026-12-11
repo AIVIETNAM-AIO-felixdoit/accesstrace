@@ -55,7 +55,13 @@ a { color: var(--focus); }
 .graph-wrap { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; }
 .flow-hint { margin: 2px 4px 6px; font-size: 0.86rem; color: var(--ink-2); }
 .graph svg { width: 100%; height: auto; display: block; }
-.loading { padding: 80px 0; text-align: center; color: var(--ink-2); }
+.loading { padding: 80px 20px; text-align: center; color: var(--ink-2); }
+.loading p { margin: 8px 0; }
+#load-step { font-size: 1.05rem; color: var(--ink); }
+.load-bar { width: min(420px, 80%); height: 8px; margin: 14px auto; border-radius: 4px; background: var(--rule); overflow: hidden; }
+.load-fill { width: 0; height: 100%; background: var(--pass); transition: width 0.3s ease; }
+.load-note { font-size: 0.86rem; }
+@media (prefers-reduced-motion: reduce) { .load-fill { transition: none; } }
 
 .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 8px 4px 2px; font-size: 0.82rem; color: var(--ink-2); }
 .legend li { display: flex; gap: 6px; align-items: center; }
