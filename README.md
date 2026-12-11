@@ -1,4 +1,4 @@
-<!-- Banner: docs/banner.png, added together with the Devpost thumbnail -->
+![AccessTrace: an embossed dependency tree runs from a commit to a grid of accessibility criteria; most are stamped with a green check, a few turn amber for re-verification and one is a red X](docs/banner.jpg)
 
 # AccessTrace
 
