@@ -9,3 +9,4 @@ HACKATHON.md
 *.egg-info/
 store/*.building.rl
 examples/**/*.rl
+.video/
